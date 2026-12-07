@@ -3,13 +3,12 @@ using UnityEngine;
 namespace GatoGame
 {
     /// <summary>
-    /// Muestra una pantalla de selección al inicio para elegir entre Nicolas (np) y Diego (diego.fbx).
+    /// Muestra una pantalla de selección al inicio para elegir al personaje Nicolas (np).
     /// </summary>
     public class SelectorPersonaje : MonoBehaviour
     {
         [Header("Personajes")]
         [SerializeField] private GameObject personajeNicolas;
-        [SerializeField] private GameObject personajeDiego;
 
         [Header("UI y Referencias")]
         [SerializeField] private GameObject panelSeleccion;
@@ -53,21 +52,11 @@ namespace GatoGame
 
         public void SeleccionarNicolas()
         {
-            ElegirPersonaje(personajeNicolas, personajeDiego);
+            ElegirPersonaje(personajeNicolas);
         }
 
-        public void SeleccionarDiego()
+        private void ElegirPersonaje(GameObject elegido)
         {
-            ElegirPersonaje(personajeDiego, personajeNicolas);
-        }
-
-        private void ElegirPersonaje(GameObject elegido, GameObject otro)
-        {
-            if (otro != null)
-            {
-                otro.SetActive(false);
-            }
-
             if (elegido != null)
             {
                 elegido.SetActive(true);

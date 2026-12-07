@@ -163,7 +163,7 @@ Todos los scripts de gameplay viven en `Assets/Scripts/` bajo el `namespace Gato
 - **`WorldHealthBar.cs`** (Enemigos): `healthComponent`, `fillImage`, `healthText`. Barra flotante en World Space orientada siempre a `Camera.main`.
 - **`MenuPrincipalUI.cs`** (`MainMenuCanvas`): `panelMenu`, `panelCreditos`, `characterSelectCanvas`.
 - **`MenuPausaUI.cs`** (`PauseMenuCanvas`): `panelPausa`, `botonContinuar`, `botonVolverAlMenu`.
-- **`SelectorPersonaje.cs`** (`CharacterSelectCanvas`): `personajeNicolas`, `personajeDiego`, `panelSeleccion`, `camaraTerceraPersona`, `playerHealthHUD`.
+- **`SelectorPersonaje.cs`** (`CharacterSelectCanvas`): `personajeNicolas`, `panelSeleccion`, `camaraTerceraPersona`, `playerHealthHUD`.
 
 ---
 
