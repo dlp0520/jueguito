@@ -10,33 +10,31 @@ Esta guía resume dónde se encuentra cada sistema del juego, qué parámetros c
 - **Scripts (`Assets/Scripts/`):**
   - `ControladorJugador.cs` — Movimiento (WASD), salto (Espacio), gravedad, ataque cuerpo a cuerpo (clic izquierdo) y reaparición del jugador.
   - `ComponenteVida.cs` — Sistema reutilizable de vida (usado tanto por el jugador como por los enemigos).
-  - `SelectorPersonaje.cs` — Pantalla inicial para elegir entre **Nicolas** (`np`) y **Diego** (`diego`).
+  - `SelectorPersonaje.cs` — Pantalla inicial para seleccionar al personaje **Nicolas** (`np`).
   - `ControladorEnemigo.cs` — IA de persecución, ataque y muerte de enemigos (lobos y gatos).
   - `GestorNiveles.cs` — Progresión de los 6 niveles, generación de enemigos, transición entre oleadas y pantalla de victoria/reinicio.
   - `CamaraTerceraPersona.cs` — Cámara en tercera persona con órbita (clic derecho) y zoom (rueda del ratón).
   - `PlayerHealthHUD.cs` — Barra y porcentaje de vida del jugador en pantalla.
   - `WorldHealthBar.cs` — Barra de vida flotante sobre la cabeza de cada enemigo.
-- **Modelos 3D (`Assets/Models/`):** `np.fbx` (Nicolas), `diego.fbx` (Diego), además de los modelos de enemigos.
-- **Animators (`Assets/Animators/`):** `GatoAnimator.controller` (compartido por Nicolas y Diego), `GatoEnemyAnimator.controller` y `WolfAnimator.controller`.
+- **Modelos 3D (`Assets/Models/`):** `np.fbx` (Nicolas), además de los modelos de enemigos.
+- **Animators (`Assets/Animators/`):** `GatoAnimator.controller` (usado por Nicolas), `GatoEnemyAnimator.controller` y `WolfAnimator.controller`.
 - **Materiales y Texturas:**
   - Nicolas (`np`): `Assets/Materials/NpMaterial.mat`
-  - Diego (`diego`): `Assets/Materials/Material_0.001.mat` con textura `Assets/Textures/textuta_diego.png`.
 
 ---
 
-## 2. Personajes Jugables y Selección Inicial
+## 2. Personaje Jugable y Selección Inicial
 
-En la jerarquía de `SampleScene` existen dos GameObjects jugables con el tag `"Player"`:
+En la jerarquía de `SampleScene` existe el GameObject jugable con el tag `"Player"`:
 - **`np`** (Nicolas)
-- **`diego`** (Diego)
 
-Ambos comparten el mismo esqueleto (`Esqueleto`) y el mismo `Animator` (`GatoAnimator.controller`, con los parámetros `IsWalking` y `Attack`), por lo que ejecutan exactamente las mismas animaciones.
+Usa el esqueleto (`Esqueleto`) y el `Animator` (`GatoAnimator.controller`, con los parámetros `IsWalking` y `Attack`).
 
 ### ¿Cómo funciona la selección antes de jugar?
 Está controlada por **`SelectorPersonaje.cs`** en el objeto **`CharacterSelectCanvas`**:
 1. Al iniciar la escena (`Start()`), muestra `PanelSeleccion`, desbloquea el cursor y pausa el juego (`Time.timeScale = 0f`).
-2. Al presionar **Nicolas** (`SeleccionarNicolas()`) o **Diego** (`SeleccionarDiego()`):
-   - Activa el personaje elegido y desactiva el otro.
+2. Al presionar **Nicolas** (`SeleccionarNicolas()`):
+   - Activa el personaje elegido.
    - Redirige la cámara llamando a `CamaraTerceraPersona.EstablecerObjetivo(elegido.transform)`.
    - Conecta la barra de vida llamando a `PlayerHealthHUD.EstablecerJugador(vida)`.
    - Oculta el panel y reanuda el juego (`Time.timeScale = 1f`).
@@ -45,8 +43,8 @@ Está controlada por **`SelectorPersonaje.cs`** en el objeto **`CharacterSelectC
 
 ## 3. Dónde se Configuran Vida, Velocidad, Salto y Ataque
 
-### A. Jugador (`np` y `diego`)
-Seleccionando `np` o `diego` en la Jerarquía, en el **Inspector**:
+### A. Jugador (`np`)
+Seleccionando `np` en la Jerarquía, en el **Inspector**:
 
 | Característica | Componente / Script | Variable en Inspector | Valor por defecto | Efecto al modificarlo |
 | :--- | :--- | :--- | :--- | :--- |
@@ -60,8 +58,6 @@ Seleccionando `np` o `diego` en la Jerarquía, en el **Inspector**:
 | **Alcance de ataque** | `ControladorJugador` | `attackRange` | `2.4` | Radio de la esfera de golpe (`Physics.OverlapSphere`). |
 | **Cadencia de ataque** | `ControladorJugador` | `attackCooldown` | `0.35` | Segundos mínimos entre ataques. |
 | **Punto de reaparición** | `ControladorJugador` | `respawnPosition` | `(0, 0.758, 0)` | Coordenadas donde reaparece al morir. |
-
-> **Nota:** Si quieres que Nicolas y Diego tengan estadísticas distintas (por ejemplo, Diego más rápido o con más vida), basta con cambiar estos valores en el Inspector de `np` o `diego` por separado.
 
 ### B. Enemigos (Lobos y Gatos)
 Los enemigos usan **`ComponenteVida`** y **`ControladorEnemigo`** (`moveSpeed`, `rotationSpeed`, `detectRange = 30`, `attackRange = 1.9`, `attackDamage = 10`, `attackCooldown = 1.2`).
@@ -113,8 +109,8 @@ Selecciona **`LevelManager`** en la Jerarquía y ajusta:
 
 ## 5. Dónde se Configura el Tamaño de los Personajes
 
-### A. Jugadores (`np` y `diego`)
-1. **Tamaño visual:** Selecciona `np` o `diego` en la Jerarquía → **`Transform` → `Scale` (X, Y, Z)**.
+### A. Jugador (`np`)
+1. **Tamaño visual:** Selecciona `np` en la Jerarquía → **`Transform` → `Scale` (X, Y, Z)**.
 2. **Colisión física:** En el mismo objeto, ajusta el componente **`CharacterController`** (`Height`, `Radius` y `Center`) para que la cápsula de colisión coincida con el nuevo tamaño y el personaje no flote ni se hunda en el suelo.
 
 ### B. Enemigos (Lobos y Gatos)
@@ -133,7 +129,7 @@ Selecciona **`LevelManager`** en la Jerarquía y ajusta:
 ## 6. Cámara y HUD
 
 - **Cámara (`Main Camera` → `CamaraTerceraPersona.cs`):**
-  - `target`: Transform del personaje seguido (se actualiza automáticamente al elegir Nicolas o Diego).
+  - `target`: Transform del personaje seguido (se actualiza automáticamente al elegir Nicolas).
   - `distance` (`4.0`), `minDistance` (`2.0`), `maxDistance` (`10.0`): zoom con la rueda del ratón.
   - `sensitivity` (`0.2`): velocidad de órbita con clic derecho.
   - `targetOffset` (`0, 0.6, 0`): altura del punto al que apunta la cámara.
@@ -151,7 +147,5 @@ Selecciona **`LevelManager`** en la Jerarquía y ajusta:
   Para desacoplar sistemas: `ComponenteVida` no necesita conocer el HUD ni el `GestorNiveles`; solo dispara `AlCambiarVida` y `AlMorir`, y quienes estén suscritos reaccionan automáticamente.
 - **¿Cómo detecta el jugador a los enemigos al atacar?**
   Usa `Physics.OverlapSphere(transform.position, attackRange)` en `ControladorJugador.EjecutarGolpeCuerpoACuerpo`, buscando el primer objeto distinto al jugador que tenga `ComponenteVida` y esté vivo.
-- **¿Cómo funciona la animación compartida entre Nicolas y Diego?**
-  `diego.fbx` conserva la misma jerarquía de huesos (`Esqueleto`) que `np.fbx`, por lo que ambos usan el mismo `GatoAnimator.controller` sin necesidad de duplicar animaciones.
 - **¿Cómo se evita que los enemigos aparezcan dentro de árboles o encima del jugador?**
   `GestorNiveles.BuscarPosicionAparicionValida` y `ControladorEnemigo.BuscarPosicionReaparicionAleatoria` prueban posiciones aleatorias verificando distancia mínima al jugador (`minDistanceFromPlayer`) y ausencia de colisiones con `Physics.OverlapSphere` (ignorando `Ground`).
